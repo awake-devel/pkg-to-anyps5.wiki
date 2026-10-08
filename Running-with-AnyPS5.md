@@ -6,7 +6,7 @@
 
 Follow AnyPS5's own instructions. This tool expects these two paths inside the build directory you pass to `--relink`:
 
-- `core/relinker/relinker`: the relinker binary
+- `core/relinker/relinker` (`relinker.exe` on Windows): the relinker binary
 - `core/libs/libs/*.prx`: the system libraries the converted game loads
 
 If either is missing, the error names the path it looked for.
@@ -33,7 +33,7 @@ Unity games ship part of their code as modules outside `sce_module/`:
 
 ## Windows
 
-`--windows` asks the relinker for `app.exe`. You can extract on Linux and copy the whole output folder (`app.exe`, `libs/`, `app0/`) to Windows.
+`--windows` asks the relinker for `app.exe`. You can extract and relink on Linux and copy the whole output folder (`app.exe`, `libs/`, `app0/`) to Windows. pkg-to-anyps5 also runs natively on Windows. There, `--relink` needs a Windows build of AnyPS5's relinker (`core/relinker/relinker.exe`).
 
 ## When the game stops
 

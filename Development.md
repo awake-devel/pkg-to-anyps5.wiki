@@ -26,7 +26,15 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-CI runs all of these on every push and pull request, and also `cargo test` on Rust 1.88 (the minimum supported version). `rustfmt.toml` sets a 140-column width.
+CI runs these on every push and pull request: tests and a smoke test on Linux, Windows and macOS, clippy for both the Linux and Windows targets, and `cargo test` on Rust 1.88 (the minimum supported version). `rustfmt.toml` sets a 140-column width.
+
+Platform-specific code is kept to two places: positional reads in `src/source.rs` (`read_exact_at` on Unix, a `seek_read` loop on Windows), and Windows path rules in `is_windows_safe_path` (`src/main.rs`).
+
+## Releasing
+
+1. Bump `version` in `Cargo.toml` and commit.
+2. Tag and push: `git tag v0.2.0 && git push origin v0.2.0`.
+3. The *Release* workflow tests and builds Linux (x86_64, aarch64, static musl), Windows (x86_64) and macOS (aarch64), then publishes a GitHub release with the archives, `SHA256SUMS.txt` and generated notes.
 
 ## Project rules
 

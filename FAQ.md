@@ -13,7 +13,7 @@ A compression format from RAD Game Tools' Oodle library, widely used in games an
 The package is compressed. Use `--list` to see the unpacked size before extracting.
 
 **Does it run on Windows or macOS?**
-The tool is Linux only (WSL2 works). With `--relink --windows` it can still produce a Windows build of the game.
+Yes. Ready-made binaries for Windows, Linux and macOS are on the [releases page](https://github.com/awake-devel/pkg-to-anyps5/releases). Running the game is a separate matter: that depends on what AnyPS5 supports on your system (see [[Running with AnyPS5]]).
 
 **Is it fast?**
 Each file decodes at about 55 MB/s on one thread, and `--jobs` decodes several files at once. A 2.4 GB package extracts and relinks in under 30 seconds; a 93 GB one takes much longer and is mostly disk-bound.

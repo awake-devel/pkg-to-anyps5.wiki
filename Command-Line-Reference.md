@@ -11,7 +11,7 @@ pkg-to-anyps5 <package.pkg> --list
 | `--executables-only` | Write `source/` only: `eboot.bin` and every module, unwrapped to ELF. Takes seconds instead of a full copy. |
 | `--jobs <n>` | Number of files decoded at once (default 4). Each file is decoded on one thread at about 55 MB/s, so more jobs help on large games if your disk keeps up. |
 | `--only <path>` | Write only the `app0/` files at or under `<path>` (a file or a folder, relative to the game root). Repeatable. Executables in `source/` are always written. |
-| `--relink <build-dir>` | After extracting, run `<build-dir>/core/relinker/relinker` on `source/eboot.bin` to make `app.elf`, and copy `<build-dir>/core/libs/libs/*.prx` into `libs/`. |
+| `--relink <build-dir>` | After extracting, run `<build-dir>/core/relinker/relinker` (`relinker.exe` on Windows) on `source/eboot.bin` to make `app.elf`, and copy `<build-dir>/core/libs/libs/*.prx` into `libs/`. |
 | `--module-dir <dir>` | With `--relink`: also convert the modules in this package directory that the game loads at run time, such as Unity's `Media/Plugins`. Needs a relinker that supports `--module-dir`. Repeatable. |
 | `--windows` | With `--relink`: produce `app.exe` for Windows instead of `app.elf`. |
 | `-h`, `--help` | Print the help. |
