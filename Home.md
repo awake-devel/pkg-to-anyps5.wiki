@@ -1,6 +1,6 @@
 # pkg-to-anyps5
 
-**pkg-to-anyps5** turns a PS5 *debug* package (a `.pkg` file starting with `\x7FFIH`) into the folder layout that the [AnyPS5](https://github.com/boykopovar/AnyPS5) relinker reads, and optionally runs the relinker for you. You end up with a game folder you can launch on Linux, or a Windows `.exe`. The tool itself runs on Windows, Linux and macOS.
+**pkg-to-anyps5** turns a PS5 *debug* package (a `.pkg` file starting with `\x7FFIH`) into the folder layout that the [AnyPS5](https://github.com/boykopovar/AnyPS5) relinker reads. You then run the relinker on it. You end up with a game folder you can launch on Linux, or a Windows `.exe`. The tool itself runs on Windows, Linux and macOS.
 
 ```text
 game.pkg ──► pkg-to-anyps5 ──► out/source/  (ELF executables) ──► AnyPS5 relinker ──► out/app.elf

@@ -34,7 +34,8 @@ The tool never guesses: any inconsistency stops the run with a message. Messages
 
 | Message | Meaning |
 |---|---|
-| `no relinker at …/core/relinker/relinker` (or `relinker.exe`) | `--relink` must point at the AnyPS5 *build* directory, not the source checkout. |
+| `warning: --relink … is no longer maintained` | `--relink` is deprecated and will be removed in v1. It still works; to silence the warning, run the relinker yourself, see [[Running with AnyPS5]]. |
+| `no relinker at …/core/relinker/relinker` (or `relinker.exe`) | `--relink` (deprecated) must point at the AnyPS5 *build* directory, not the source checkout. |
 | `the relinker failed (exit status: …)` | The relinker ran and failed; its own output just above says why. |
 | `no app0/ file matches --only …` | The path does not exist in the package. Paths are relative to the game root; check with `--list`. |
 | `write …: No space left on device` | Not enough space. The file being written is removed; free space and re-run into a fresh directory. |

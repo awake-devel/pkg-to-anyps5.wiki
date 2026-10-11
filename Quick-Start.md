@@ -26,18 +26,24 @@ The `files` line tells you how much disk space a full extraction needs.
 ## 2. Try the executables first (seconds)
 
 ```sh
-pkg-to-anyps5 game.pkg out --executables-only --relink ~/AnyPS5/build
+pkg-to-anyps5 game.pkg out --executables-only
+~/AnyPS5/build/core/relinker/relinker out/source/eboot.bin out/app.elf
 ```
 
-This unwraps only `eboot.bin` and the modules, then runs the relinker. If this step fails, a full copy would fail too, and you only spent a few seconds finding out.
+This unwraps only `eboot.bin` and the modules, then runs the relinker on them. If this step fails, a full copy would fail too, and you only spent a few seconds finding out.
 
 ## 3. Extract everything
 
 ```sh
-pkg-to-anyps5 game.pkg out --relink ~/AnyPS5/build
+pkg-to-anyps5 game.pkg out --verbose
+~/AnyPS5/build/core/relinker/relinker out/source/eboot.bin out/app.elf
+mkdir -p out/libs && cp ~/AnyPS5/build/core/libs/libs/*.prx out/libs/
+chmod +x out/app.elf
 ```
 
-On a 2.4 GB package this takes about 15 to 25 seconds; large games take minutes and print progress every 4 GiB.
+On a 2.4 GB package the extraction takes about 10 to 25 seconds; large games take minutes. `--verbose` shows a live progress line; without it, progress is printed every 4 GiB.
+
+> **Deprecated:** `--relink`, and `--module-dir` and `--windows` with it, are no longer maintained and will be removed in v1. They still work in 0.2.x and print a warning. Run the AnyPS5 relinker yourself instead, as above.
 
 ## 4. Run it
 

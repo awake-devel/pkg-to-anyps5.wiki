@@ -4,16 +4,16 @@
 
 ## Building AnyPS5
 
-Follow AnyPS5's own instructions. This tool expects these two paths inside the build directory you pass to `--relink`:
+Follow AnyPS5's own instructions. You need these two paths inside the AnyPS5 build directory:
 
 - `core/relinker/relinker` (`relinker.exe` on Windows): the relinker binary
 - `core/libs/libs/*.prx`: the system libraries the converted game loads
 
 If either is missing, the error names the path it looked for.
 
-## Relinking by hand
+## Relinking
 
-`--relink` only saves typing. The equivalent manual steps are:
+Extract with pkg-to-anyps5, then run the relinker on the result:
 
 ```sh
 pkg-to-anyps5 game.pkg out
@@ -22,18 +22,28 @@ mkdir -p out/libs && cp ~/AnyPS5/build/core/libs/libs/*.prx out/libs/
 chmod +x out/app.elf
 ```
 
-Running by hand is useful when you want to pass extra relinker options.
+> **Deprecated:** `--relink`, and `--module-dir` and `--windows` with it, are no longer maintained and will be removed in v1. They still work in 0.2.x and print a warning. The steps above do the same thing and let you pass any relinker option.
 
 ## Unity games
 
 Unity games ship part of their code as modules outside `sce_module/`:
 
 - `Media/Modules/*.prx` are imported by the executable. The relinker finds and converts them automatically.
-- `Media/Plugins/*.prx` are loaded at run time without being imported. Pass `--module-dir Media/Plugins` so the relinker converts them too (this needs an AnyPS5 relinker with `--module-dir` support).
+- `Media/Plugins/*.prx` are loaded at run time without being imported. Pass `--module-dir Media/Plugins` to the relinker so it converts them too (this needs an AnyPS5 relinker with `--module-dir` support):
+
+  ```sh
+  ~/AnyPS5/build/core/relinker/relinker --module-dir Media/Plugins out/source/eboot.bin out/app.elf
+  ```
 
 ## Windows
 
-`--windows` asks the relinker for `app.exe`. You can extract and relink on Linux and copy the whole output folder (`app.exe`, `libs/`, `app0/`) to Windows. pkg-to-anyps5 also runs natively on Windows. There, `--relink` needs a Windows build of AnyPS5's relinker (`core/relinker/relinker.exe`).
+Pass `--windows` to the relinker to get `app.exe`:
+
+```sh
+~/AnyPS5/build/core/relinker/relinker --windows out/source/eboot.bin out/app.exe
+```
+
+You can extract and relink on Linux and copy the whole output folder (`app.exe`, `libs/`, `app0/`) to Windows. pkg-to-anyps5 also runs natively on Windows; relinking there needs a Windows build of AnyPS5's relinker (`core/relinker/relinker.exe`).
 
 ## When the game stops
 

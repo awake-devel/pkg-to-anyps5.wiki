@@ -8,10 +8,10 @@ out/
     <path>/*.prx          modules shipped elsewhere (e.g. Unity's Media/Modules/)
   app0/                   every game file at its package path
     sce_sys/              param.json, icons, PlayGo tables from the CNT container
-    <path>.prx.guest.prx  modules converted by the relinker (with --relink)
-  app.elf                 with --relink: the converted game
-  app.exe                 with --relink --windows, instead of app.elf
-  libs/*.prx              with --relink: AnyPS5's system libraries
+    <path>.prx.guest.prx  modules converted by the relinker
+  app.elf                 after relinking: the converted game
+  app.exe                 after relinking with --windows, instead of app.elf
+  libs/*.prx              after relinking: AnyPS5's system libraries
 ```
 
 ## Why `source/` mirrors the game tree

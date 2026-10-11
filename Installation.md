@@ -3,7 +3,7 @@
 ## Requirements
 
 - **Disk space.** A full extraction needs about as much space as the *unpacked* game, which can be much larger than the `.pkg` (a 93 GB package unpacks to 134 GiB). Check with `--list` first, see [[Quick Start]].
-- **AnyPS5** (optional): a built checkout of [AnyPS5](https://github.com/boykopovar/AnyPS5) if you want `--relink`.
+- **AnyPS5** (optional): a built checkout of [AnyPS5](https://github.com/boykopovar/AnyPS5) to relink the extracted game (see [[Running with AnyPS5]]).
 - **Rust 1.88 or newer**, only if you build from source. Install it with [rustup](https://rustup.rs/).
 
 ## Option 1 (recommended): build it yourself
